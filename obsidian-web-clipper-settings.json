@@ -1,0 +1,493 @@
+{
+  "migrationVersion": 1,
+  "template_1767011830892t28hu02px": {
+    "id": "1767011830892t28hu02px",
+    "name": "Default",
+    "behavior": "create",
+    "noteNameFormat": "{{title}}",
+    "path": "300 Clippings",
+    "noteContentFormat": "{{content}}",
+    "context": "",
+    "properties": [
+      {
+        "id": "1767011830892sachbxh5b",
+        "name": "title",
+        "value": "{{title}}",
+        "type": "text"
+      },
+      {
+        "id": "1767011830892ampb187gk",
+        "name": "source",
+        "value": "{{url}}",
+        "type": "text"
+      },
+      {
+        "id": "1767011830892hifd4yklm",
+        "name": "author",
+        "value": "{{author|split:\\\", \\\"|wikilink|join}}",
+        "type": "multitext"
+      },
+      {
+        "id": "17670118308922fkfetme8",
+        "name": "published",
+        "value": "{{published}}",
+        "type": "date"
+      },
+      {
+        "id": "176701183089277bs4bld2",
+        "name": "created",
+        "value": "{{date}}",
+        "type": "date"
+      },
+      {
+        "id": "1767011830892fugdufrp5",
+        "name": "description",
+        "value": "{{description}}",
+        "type": "text"
+      },
+      {
+        "id": "1767011830892yrw8f5aei",
+        "name": "tags",
+        "value": "clippings",
+        "type": "multitext"
+      },
+      {
+        "id": "1768112278443cs1x98len",
+        "name": "categories",
+        "value": "[[Clippings]]",
+        "type": "multitext"
+      }
+    ],
+    "triggers": []
+  },
+  "general_settings": {
+    "showMoreActionsButton": false,
+    "betaFeatures": false,
+    "legacyMode": false,
+    "silentOpen": false,
+    "openBehavior": "popup",
+    "saveBehavior": "addToObsidian"
+  },
+  "template_1767164955967iz8ib6g": {
+    "schemaVersion": "0.1.0",
+    "name": "Recipes",
+    "behavior": "create",
+    "noteContentFormat": "{{description}}\n\n## Ingredients\n\n{{schema:recipeIngredient|list:task}}\n\n## Instructions\n\n{{schema:recipeInstructions[*].text|list:task}}\n\n## Nutrition\n\n{{schema:@Recipe:nutrition|uncamel|capitalize|table|replace:(\"@type\":\"Nutrient\",\"Nutrition information\":\"Quantity\")}}",
+    "properties": [
+      {
+        "id": "1767164955989hv1hpo1",
+        "name": "categories",
+        "value": "[[Recipes]]",
+        "type": "multitext"
+      },
+      {
+        "id": "1767164955989ydc5kpg",
+        "name": "author",
+        "value": "{{schema:author[*].name|wikilink|join}}",
+        "type": "multitext"
+      },
+      {
+        "id": "1767164955989r6qu0zg",
+        "name": "title",
+        "value": "{{title}}",
+        "type": "text"
+      },
+      {
+        "id": "1767164955989725iwcl",
+        "name": "image",
+        "value": "{{image}}",
+        "type": "text"
+      },
+      {
+        "id": "17671649559898n46g0h",
+        "name": "rating",
+        "value": "",
+        "type": "number"
+      },
+      {
+        "id": "176716495598950pmt8a",
+        "name": "cuisine",
+        "value": "{{schema:recipeCuisine}}",
+        "type": "multitext"
+      },
+      {
+        "id": "1767164955989acc42k4",
+        "name": "url",
+        "value": "{{url}}",
+        "type": "multitext"
+      },
+      {
+        "id": "1767164955989cjce77c",
+        "name": "created",
+        "value": "{{date}}",
+        "type": "date"
+      },
+      {
+        "id": "17671649559896c89yqs",
+        "name": "publisher",
+        "value": "{{schema:publisher.name|wikilink|join}}",
+        "type": "multitext"
+      },
+      {
+        "id": "176716495598948lz727",
+        "name": "tags",
+        "value": "recipes",
+        "type": "multitext"
+      }
+    ],
+    "triggers": [
+      "schema:@Recipe"
+    ],
+    "noteNameFormat": "{{title}}",
+    "path": "200 References",
+    "id": "1767164955967iz8ib6g",
+    "context": ""
+  },
+  "template_17677351158805cxq2om": {
+    "schemaVersion": "0.1.0",
+    "name": "arXiv",
+    "behavior": "create",
+    "noteNameFormat": "{{title}}",
+    "path": "300 Clippings",
+    "noteContentFormat": "{{content}}",
+    "properties": [
+      {
+        "id": "17677351158841wyqher",
+        "name": "title",
+        "value": "{{title}}",
+        "type": "text"
+      },
+      {
+        "id": "1767735115884o0g11g3",
+        "name": "author",
+        "value": "{{selector:.ltx_authors .ltx_personname|wikilink|join}}",
+        "type": "multitext"
+      },
+      {
+        "id": "1767735115884h83b2fk",
+        "name": "url",
+        "value": "{{url}}",
+        "type": "multitext"
+      },
+      {
+        "id": "17677351158843f26tq1",
+        "name": "published",
+        "value": "{{selector:.ltx_dates|replace:\\\"(\\\",\\\"\\\"|replace:\\\")\\\",\\\"\\\"|date:\\\"YYYY-MM-DD\\\"}}",
+        "type": "date"
+      },
+      {
+        "id": "1767735115884g9c1in4",
+        "name": "year",
+        "value": "{{selector:.ltx_dates|replace:\\\"(\\\",\\\"\\\"|replace:\\\")\\\",\\\"\\\"|date:\\\"YYYY\\\"}}",
+        "type": "number"
+      },
+      {
+        "id": "1767735115884n1qn4xy",
+        "name": "arxiv",
+        "value": "{{url|split:\\\"/\\\"|slice:4|split:\\\"#\\\"|slice:0,1}}",
+        "type": "text"
+      }
+    ],
+    "triggers": [
+      "https://arxiv.org/html/"
+    ],
+    "id": "17677351158805cxq2om",
+    "context": ""
+  },
+  "template_list": [
+    "17677351158805cxq2om",
+    "17671724915099cirk5g",
+    "1767164955967iz8ib6g",
+    "1767078599664tz4hhq3",
+    "1767011830892t28hu02px"
+  ],
+  "reader_settings": {
+    "fontSize": 1.5,
+    "lineHeight": 1.6,
+    "maxWidth": 38,
+    "theme": "default",
+    "themeMode": "auto"
+  },
+  "highlighter_settings": {
+    "highlighterEnabled": true,
+    "alwaysShowHighlights": true,
+    "highlightBehavior": "highlight-inline"
+  },
+  "vaults": [],
+  "property_types": [
+    {
+      "name": "title",
+      "type": "text",
+      "defaultValue": "{{title}}"
+    },
+    {
+      "name": "source",
+      "type": "text",
+      "defaultValue": "{{url}}"
+    },
+    {
+      "name": "author",
+      "type": "multitext",
+      "defaultValue": "{{author|split:\", \"|wikilink|join}}"
+    },
+    {
+      "name": "published",
+      "type": "date",
+      "defaultValue": "{{published}}"
+    },
+    {
+      "name": "created",
+      "type": "date",
+      "defaultValue": "{{date}}"
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "defaultValue": "{{description}}"
+    },
+    {
+      "name": "tags",
+      "type": "multitext",
+      "defaultValue": "clippings"
+    },
+    {
+      "name": "image",
+      "type": "text",
+      "defaultValue": "{{schema:thumbnailUrl|slice:0}}"
+    },
+    {
+      "name": "categories",
+      "type": "multitext",
+      "defaultValue": "[[Clippings]]"
+    },
+    {
+      "name": "rating",
+      "type": "number"
+    },
+    {
+      "name": "cuisine",
+      "type": "multitext",
+      "defaultValue": "{{schema:recipeCuisine}}"
+    },
+    {
+      "name": "url",
+      "type": "multitext",
+      "defaultValue": "{{url}}"
+    },
+    {
+      "name": "publisher",
+      "type": "multitext",
+      "defaultValue": "{{schema:publisher.name|wikilink|join}}"
+    },
+    {
+      "name": "genre",
+      "type": "multitext",
+      "defaultValue": "{{selector:.BookPageMetadataSection__genres .BookPageMetadataSection__genreButton|wikilink|join}}"
+    },
+    {
+      "name": "pages",
+      "type": "number",
+      "defaultValue": "{{selector:p[data-testid='pagesFormat'|split:\\\", \\\"|slice:0|split:\\\" \\\"|slice:0}}"
+    },
+    {
+      "name": "year",
+      "type": "number",
+      "defaultValue": "{{selector:p[data-testid='publicationInfo']|split:\\\"First published \\\"|slice:1|date:\\\"YYYY\\\"}}"
+    },
+    {
+      "name": "scoreGr",
+      "type": "number",
+      "defaultValue": "{{selector:.RatingStatistics__rating|first|round:2}}"
+    },
+    {
+      "name": "cover",
+      "type": "text",
+      "defaultValue": "{{selector:.BookCover__image img?src|first}}"
+    },
+    {
+      "name": "isbn",
+      "type": "text",
+      "defaultValue": "{{selector:.DescList|split:\\\"ISBN\\\"|slice:1,2|split:\\\" \\\"|first}}"
+    },
+    {
+      "name": "language",
+      "type": "text",
+      "defaultValue": "{{selector:.DescList|split:\\\"Language\\\"|last}}"
+    },
+    {
+      "name": "arxiv",
+      "type": "text",
+      "defaultValue": "{{url|split:\\\"/\\\"|slice:4|split:\\\"#\\\"|slice:0,1}}"
+    }
+  ],
+  "template_17671724915099cirk5g": {
+    "schemaVersion": "0.1.0",
+    "name": "Goodreads",
+    "behavior": "create",
+    "noteNameFormat": "{{selector:.BookPageTitleSection__title h1}}",
+    "path": "200 References",
+    "noteContentFormat": "{{selector:.BookPageMetadataSection__description}}",
+    "properties": [
+      {
+        "id": "1767172491536jmq8xv5",
+        "name": "categories",
+        "value": "[[Books]]",
+        "type": "multitext"
+      },
+      {
+        "id": "1767172491536kystv0h",
+        "name": "title",
+        "value": "{{selector:.BookPageTitleSection__title h1}}",
+        "type": "text"
+      },
+      {
+        "id": "1767172491536ii2rrha",
+        "name": "author",
+        "value": "{{selector:.ContributorLink__name|unique|wikilink|join}}",
+        "type": "multitext"
+      },
+      {
+        "id": "17671724915366nm2cx9",
+        "name": "genre",
+        "value": "{{selector:.BookPageMetadataSection__genres .BookPageMetadataSection__genreButton|wikilink|join}}",
+        "type": "multitext"
+      },
+      {
+        "id": "1767172491536ud1h7ku",
+        "name": "pages",
+        "value": "{{selector:p[data-testid='pagesFormat'|split:\\\", \\\"|slice:0|split:\\\" \\\"|slice:0}}",
+        "type": "number"
+      },
+      {
+        "id": "17671724915365rimfns",
+        "name": "year",
+        "value": "{{selector:p[data-testid='publicationInfo']|split:\\\"First published \\\"|slice:1|date:\\\"YYYY\\\"}}",
+        "type": "number"
+      },
+      {
+        "id": "1767172491536s78p1zm",
+        "name": "scoreGr",
+        "value": "{{selector:.RatingStatistics__rating|first|round:2}}",
+        "type": "number"
+      },
+      {
+        "id": "17671724915364fa0iwb",
+        "name": "rating",
+        "value": "",
+        "type": "number"
+      },
+      {
+        "id": "17671724915363s2a3mt",
+        "name": "cover",
+        "value": "{{selector:.BookCover__image img?src|first}}",
+        "type": "text"
+      },
+      {
+        "id": "1767172491536go5embp",
+        "name": "isbn",
+        "value": "{{selector:.DescList|split:\\\"ISBN\\\"|slice:1,2|split:\\\" \\\"|first}}",
+        "type": "text"
+      },
+      {
+        "id": "1767172491536aqgoobl",
+        "name": "language",
+        "value": "{{selector:.DescList|split:\\\"Language\\\"|last}}",
+        "type": "text"
+      },
+      {
+        "id": "17671724915365o17jsf",
+        "name": "created",
+        "value": "{{date}}",
+        "type": "date"
+      },
+      {
+        "id": "1767172491536pbtnenu",
+        "name": "tags",
+        "value": "books, to-read",
+        "type": "multitext"
+      }
+    ],
+    "triggers": [
+      "https://www.goodreads.com/book/"
+    ],
+    "id": "17671724915099cirk5g",
+    "context": ""
+  },
+  "template_1767078599664tz4hhq3": {
+    "schemaVersion": "0.1.0",
+    "name": "YouTube",
+    "behavior": "create",
+    "noteNameFormat": "{{schema:author}} – {{schema:name}}",
+    "path": "300 Clippings",
+    "noteContentFormat": "![{{schema:name}}]({{url}})",
+    "properties": [
+      {
+        "id": "1767078599667uwjjb73",
+        "name": "title",
+        "value": "{{schema:name}}",
+        "type": "text"
+      },
+      {
+        "id": "1767078599667r07voya",
+        "name": "author",
+        "value": "{{schema:author|wikilink}}",
+        "type": "multitext"
+      },
+      {
+        "id": "1767078599667iq90ygm",
+        "name": "published",
+        "value": "{{schema:uploadDate|date:YYYY-MM-DD}}",
+        "type": "date"
+      },
+      {
+        "id": "1767078599667vc0as4l",
+        "name": "source",
+        "value": "{{url}}",
+        "type": "text"
+      },
+      {
+        "id": "1767078599667ffumjsn",
+        "name": "image",
+        "value": "{{schema:thumbnailUrl|slice:0}}",
+        "type": "text"
+      },
+      {
+        "id": "17670785996678muwnkm",
+        "name": "created",
+        "value": "{{date}}",
+        "type": "date"
+      },
+      {
+        "id": "17670785996672ypd3xr",
+        "name": "tags",
+        "value": "videos",
+        "type": "multitext"
+      },
+      {
+        "id": "176811232336755i2huj16",
+        "name": "categories",
+        "value": "[[Clippings]]",
+        "type": "multitext"
+      }
+    ],
+    "triggers": [
+      "https://www.youtube.com/watch?v="
+    ],
+    "id": "1767078599664tz4hhq3",
+    "context": ""
+  },
+  "interpreter_settings": {
+    "interpreterModel": "",
+    "models": [],
+    "providers": [],
+    "interpreterEnabled": false,
+    "interpreterAutoRun": false,
+    "defaultPromptContext": ""
+  },
+  "stats": {
+    "addToObsidian": 2,
+    "saveFile": 0,
+    "copyToClipboard": 0,
+    "share": 0
+  }
+}
